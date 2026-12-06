@@ -10,14 +10,19 @@ import java.util.List;
 
 public class Main {
     static void main() {
+
         Section it = new Section(1, "IT", "Stockholm");
         Section hr = new Section(2, "HR", "Göteborg");
         Section finance = new Section(3, "Finance", "Malmö");
         Section empty = new Section(4, "tomavdelning", "Uppsala");
 
+
+
         KeyCard card1 = new KeyCard(1, "KC12345", LocalDate.of(2024, 1, 10), LocalDate.of(2027, 1, 10));
         KeyCard card2 = new KeyCard(2, "KC67890", LocalDate.of(2024, 3, 5), LocalDate.of(2027, 3, 5));
         KeyCard card3 = new KeyCard(3, "KC54321", LocalDate.of(2025, 6, 1), LocalDate.of(2028, 6, 1));
+
+
 
         Competence java = new Competence(1, "Java", "Programmering och utveckling av applikationer i Java.");
         Competence sql = new Competence(2, "SQL", "Skapa frågor och hantera data i relationsdatabaser.");
@@ -28,6 +33,8 @@ public class Main {
         Competence networking = new Competence(7, "Network", "Konfigurera och felsöka nätverk.");
         Competence security = new Competence(8, "Security", "Arbeta med informationssäkerhet och skydd av system.");
         Competence projectManagement = new Competence(9, "Project management", "Planera och leda projekt.");
+
+
 
         Person anna = new Person(1, "Anna", "Andersson", "anna.andersson@hotmail.com",
                 LocalDate.of(2020, 1, 15), it, card1);
@@ -44,6 +51,8 @@ public class Main {
         Person fredrik = new Person(7, "Fredrik", "Fors", "fredrik.fors@hotmail.com",
                 LocalDate.of(2024, 4, 8), it, null);
 
+
+
         anna.addCompetence(java);
         anna.addCompetence(sql);
         bo.addCompetence(recruitment);
@@ -59,7 +68,7 @@ public class Main {
         List<Competence> competences = List.of(java, sql, recruitment, communication,
                 accounting, excel, networking, security, projectManagement);
 
-        IO.println("--- Anställda ---");
+        IO.println("Anställda ");
         for (Person person : persons) {
             String card = "inget kort";
             if (person.getKeyCard() != null) {
@@ -71,7 +80,7 @@ public class Main {
         }
 
         IO.println();
-        IO.println("--- Avdelningar ---");
+        IO.println("Avdelningar");
         for (Section section : sections) {
             IO.println(section.getSectionName() + ":");
             boolean hasPersons = false;
@@ -82,20 +91,20 @@ public class Main {
                 }
             }
             if (!hasPersons) {
-                IO.println("  inga anställda");
+                IO.println("inga anställda");
             }
         }
 
         IO.println();
-        IO.println("--- En anställd med alla uppgifter ---");
+        IO.println("En anställd med alla uppgifter");
         printPerson(anna);
 
         IO.println();
-        IO.println("--- En anställd utan kompetenser ---");
+        IO.println("En anställd utan kompetenser");
         printPerson(david);
 
         IO.println();
-        IO.println("--- Kompetenser och vem som har dem ---");
+        IO.println("Kompetenser och vem som har dem");
         for (Competence competence : competences) {
             IO.println(competence.getCompetenceName() + ":");
             boolean someoneHasIt = false;
@@ -112,7 +121,6 @@ public class Main {
 
         IO.println();
         anna.addCompetence(java);
-        IO.println("Anna har " + anna.getCompetences().size() + " kompetenser efter att Java lagts till igen");
     }
 
     static void printPerson(Person person) {
@@ -134,7 +142,7 @@ public class Main {
 
         IO.println("Kompetenser:");
         if (person.getCompetences().isEmpty()) {
-            IO.println("  inga kompetenser");
+            IO.println("inga kompetenser");
         }
         for (Competence competence : person.getCompetences()) {
             IO.println("  " + competence.getCompetenceName() + " - " + competence.getCompetenceDescription());
